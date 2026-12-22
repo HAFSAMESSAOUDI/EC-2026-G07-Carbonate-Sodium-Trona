@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Interface industrielle : saisie -> Exécuter la simulation -> animation, KPI, validation Aspen -->
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur de procédés : lixiviation, évaporation et cristallisation</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('trona-theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='gui/css/style.css') }}">
+<script src="{{ url_for('static', filename='gui/vendor/three.min.js') }}"></script>
+<script src="{{ url_for('static', filename='gui/vendor/chart.umd.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='gui/theme.css') }}">
+</head>
+<body>
+<div id="photo" aria-hidden="true" data-src="{{ url_for('static', filename='gui/img/trona.jpg') }}"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <div class="titles"><h1>Simulateur de Procédés : Lixiviation, Concentration par Évaporation et Cristallisation Contrôlée</h1>
+    <p>Cas d'application : <select id="case" class="case" aria-label="Cas d'application"><option>Valorisation du Trona en Monohydrate</option></select></p></div>
+  <div class="tools">
+    <button class="ghost" id="btn-sound" aria-pressed="false">🔇 Son calme</button>
+    <button class="ghost" id="btn-theme">🌙 Mode nuit</button>
+  </div>
+</header>
+<div class="bar">
+  <div class="status wait" id="status">Paramètres modifiés. Cliquez sur Exécuter pour actualiser.</div>
+  <button class="run" id="btn-run">▶ Exécuter la simulation</button>
+  <button class="btn" id="btn-reset">Réinitialiser aux valeurs Aspen</button>
+  <span class="spacer"></span>
+  <button class="btn alt" id="btn-csv">Exporter CSV</button>
+  <button class="btn alt" id="btn-pdf">Exporter PDF (1 page)</button>
+</div>
+<main>
+<nav><button class="tab active" data-tab="sim">Simulation</button>
+  <button class="tab" data-tab="3d">Procédé 3D</button>
+  <button class="tab" data-tab="val">Validation &amp; Comparaison avec Aspen Plus V14 (ELECNRTL)</button></nav>
+<div id="err" class="alert danger" hidden></div>
+<section id="tab-sim" class="panel active">
+  <div class="layout">
+    <div class="inputs">
+      <div class="card"><h2>A. Alimentation : Charge Minérale et Solvant de Dissolution</h2>
+        <div id="g-A" class="fields"></div>
+        <h3>Composition massique de la charge minérale <span id="sum" class="badge ok"></span>
+          <button class="btn small" id="btn-norm">Normaliser à 100 %</button></h3>
+        <div id="g-C" class="fields"></div></div>
+      <div class="card"><h2>B. Unité d'Évaporation-Cristallisation et Séparation</h2>
+        <p class="hint">Modèle : ELECNRTL, solubilité Na₂CO₃–NaHCO₃–NaCl–Na₂SO₄–H₂O.</p>
+        <div class="field"><label>Mode de pilotage <span class="tip" data-tip="Puissance imposée : T déduite de P et de l'élévation ébullioscopique. Température cible : P déduite.">?</span></label>
+          <select id="mode"><option value="duty">Puissance thermique (Heat Duty)</option><option value="T">Température cible de cristallisation</option></select></div>
+        <div id="g-B" class="fields"></div></div>
+    </div>
+    <div class="stage">
+      <div class="card"><h2>Procédé en direct <button class="btn small" id="btn-replay">Rejouer le cycle</button></h2>
+        <div class="live3d" id="live3d"><canvas id="anim" aria-label="Animation 3D du cristalliseur : dissolution du trona, évaporation sous vide et croissance du monohydrate"></canvas>
+          <div class="lv-top"><div class="lv-phase" id="lv-phase"></div><div class="lv-steps" id="lv-steps"><i><em>Dissolution</em></i><i><em>Évaporation</em></i><i><em>Cristallisation</em></i></div></div>
+          <div id="lv-lbls"></div><div class="lv-meas" id="lv-meas"></div><div class="lv-hint">Glisser : tourner · Double-clic : vue initiale</div></div></div>
+    </div>
+  </div>
+  <div id="alerts"></div>
+  <h2 class="sec">Indicateurs de performance</h2>
+  <div id="kpis" class="kpis"></div>
+  <div class="card"><h2>Bilan matière par flux</h2>
+    <div class="scroll"><table id="flux"><thead><tr><th>Courant</th><th>Débit massique</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+<section id="tab-3d" class="panel">
+  <div class="stage3d" id="s3d"><canvas id="c3d" aria-label="Vue 3D du procédé"></canvas><div id="l3d"></div>
+    <div class="ctl3d"><button class="btn" id="b3auto" aria-pressed="true">⟳ Rotation auto</button><button class="btn" id="b3reset">Réinitialiser la vue</button></div>
+    <div class="hint3d">Glisser : tourner · Molette : zoom · Les valeurs viennent de la dernière simulation exécutée</div></div>
+</section>
+<section id="tab-val" class="panel">
+  <div class="card"><h2>Tableau comparatif : Aspen Plus V14 (Simulation TRONA FINAL.apw) et application</h2>
+    <p class="hint">Les valeurs de référence Aspen sont modifiables. Laissez une case vide si la valeur n'est pas disponible.</p>
+    <div class="scroll"><table id="cmp"><thead><tr><th>Paramètre</th><th>Unité</th><th>Aspen Plus V14</th><th>Application (NumPy)</th><th>Écart relatif</th><th>Statut</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="grid2">
+    <div class="card"><h2>Courbe de solubilité Na₂CO₃–H₂O</h2><canvas id="ch1"></canvas></div>
+    <div class="card"><h2>Débits des principaux flux (kg/h)</h2><canvas id="ch2"></canvas></div>
+  </div>
+</section>
+</main>
+<!-- Rapport d'export PDF : 1 page A4, même thème que l'application (rempli par buildReport() dans main.js) -->
+<dialog id="dlg-pdf"><form method="dialog" id="frm-pdf">
+  <h2>Exporter le rapport PDF (1 page)</h2>
+  <p class="hint">Ces informations sont imprimées sur le rapport, avec la date et l'heure du téléchargement et votre adresse IP.</p>
+  <div class="field"><label for="u-nom">Nom</label><input type="text" id="u-nom" required autocomplete="family-name"></div>
+  <div class="field"><label for="u-prenom">Prénom</label><input type="text" id="u-prenom" required autocomplete="given-name"></div>
+  <div class="field"><label for="pdf-theme">Thème du PDF</label>
+    <select id="pdf-theme"><option value="light">Clair</option><option value="dark">Sombre</option></select></div>
+  <div class="dlg-act"><button type="button" class="btn alt" id="pdf-cancel">Annuler</button><button type="submit" class="run" id="pdf-ok">Générer le PDF</button></div>
+</form></dialog>
+<section id="report" aria-hidden="true"></section>
+<script>/* Photo réelle de trona en fond d'écran : déposer static/img/trona.jpg (sinon fond animé seul) */
+(function(){ var p=document.getElementById('photo'), i=new Image(); i.onload=function(){ p.style.backgroundImage='url("'+p.dataset.src+'")'; document.body.classList.add('has-photo'); }; i.src=p.dataset.src; })();</script>
+<script src="{{ url_for('static', filename='gui/js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='gui/js/crystallizer3d.js') }}"></script>
+<script src="{{ url_for('static', filename='gui/js/process3d.js') }}"></script>
+</body>
+</html>

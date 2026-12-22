@@ -1,0 +1,11 @@
+stream_id,label,T_C,P_bar,totalMass_kg_h,vaporFrac,solidFrac,density_kg_m3,enthalpy_kJ_kg,H2O_kg_h,Na2CO3_kg_h,NaHCO3_kg_h,NaCl_kg_h,Na2SO4_kg_h,SiO2_kg_h
+11,Minerai trona,25.0,1.0,1000.0,0.0,0.08,,,148.5,422.0,334.5,10.0,5.0,80.0
+12,Eau de dissolution,25.0,1.0,1600.0,0.0,0.0,,,1600.0,0,0,0,0,0
+1,Sortie melangeur B1,31.55,1.0,,,,,,,,,,,
+2,Sortie rechauffeur B2,90.0,1.0,,,,,,,,,,,
+3,Liqueur clarifiee B3,,, , ,0.0,,,,,,,,0.0
+4,Rejet SiO2 B3,,,,,1.0,,,,,,,,80.0
+7,Vapeur B4,85.0,0.5,1144.8,1.0,0.0,,,,,,,,
+8,Suspension B4,85.0,0.5,,0.0,,455.0,,,,,,,
+9,Filtrat B5,,0.5,,,,,,,,,,,
+10,Gateau cristaux B5,,0.5,,,,,,,,,,,

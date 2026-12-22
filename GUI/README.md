@@ -1,5 +1,11 @@
-# Interface graphique
+# Interface Flask
 
-Déposer tout le code de la GUI. Préciser l'outil retenu, les dépendances, la commande de lancement, les entrées avec unités, les plages de validité et l'interprétation des sorties.
+Flask a été choisi (avec l'accord de l'enseignante) : serveur léger en Python, qui importe directement le
+moteur `Python/modele_trona.py`, avec des pages HTML/JavaScript libres.
 
-Ajouter un scénario de démonstration reproductible et des captures dans `docs/_static/`. Ajouter ici et dans le README principal un lien d'application uniquement lorsqu'un déploiement fonctionnel existe.
+    python -m pip install -r requirements.txt
+    python app.py        # http://127.0.0.1:5000
+
+- `/gui` et `/atelier` : calculs par le moteur Python (NumPy).
+- Les autres pages utilisent un moteur JavaScript exécuté dans le navigateur.
+- `frontend/` : sources React/TypeScript (`npm install && npm run build`, Node requis).

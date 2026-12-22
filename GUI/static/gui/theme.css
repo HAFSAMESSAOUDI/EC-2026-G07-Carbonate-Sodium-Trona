@@ -1,0 +1,30 @@
+/* Palette de l'application principale */
+:root{--bg:#FFFAF3;--card:#FFF6E9;--border:#E8CFAE;--text:#3B2616;--text2:#7C6552;--primary:#7A3B10;--head:#4A2410;--amber:#C8742B;--th:#7A3B10;--s3a:#FFF6E9;--s3b:#F5DDBF}
+[data-theme="dark"]{--bg:#1B120C;--card:#2A1B11;--border:#4a3220;--text:#F6E6D2;--text2:#bfa68d;--primary:#8E4A1B;--head:#F6E6D2;--amber:#D9923F;--th:#4A2410;--s3a:#1B120C;--s3b:#2A1B11}
+header{background:linear-gradient(120deg,#4A2410,#8E4A1B)}
+[data-theme="dark"] .btn{background:#8E4A1B}
+.embed header .titles h1{font-size:1.1rem}
+.embed header .titles,.embed .tab{display:none}
+
+/* Boutons : une action principale, des secondaires discrètes, exports groupés à droite */
+.run,.btn,.ghost,.tab{font:600 .88rem/1.2 Inter,system-ui,sans-serif;min-height:40px;border-radius:10px;cursor:pointer;transition:background-color .15s,border-color .15s,filter .15s}
+.btn,.ghost{padding:.5rem 1rem;border:1px solid transparent}
+.run{background:var(--amber);color:#2b1608;border:0;padding:.6rem 1.4rem}
+#btn-reset,.btn.alt{background:transparent;color:var(--head);border:1px solid var(--border)}
+[data-theme="dark"] #btn-reset,[data-theme="dark"] .btn.alt{background:transparent}
+.run:hover,.ghost:hover,.btn:hover{filter:brightness(1.1)}
+#btn-reset:hover,.btn.alt:hover{border-color:var(--amber)}
+.run:focus-visible,.btn:focus-visible,.ghost:focus-visible,.tab:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn.small{min-height:30px;font-size:.78rem;padding:.2rem .7rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.7rem;background:var(--card);border:1px solid var(--border);border-radius:14px}
+#btn-csv{margin-left:auto}
+nav{gap:.4rem;border:0}
+.tab{border:1px solid var(--border);padding:.5rem 1.1rem}
+.tab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.ctl3d{flex-wrap:wrap;justify-content:flex-end}
+.ctl3d .btn{background:var(--card);color:var(--head);border-color:var(--border)}
+.dlg-act{display:flex;justify-content:flex-end;gap:.6rem}
+.embed #btn-theme,.embed nav{display:none}
+.embed header{background:none;justify-content:flex-end;padding:.3rem 1rem}
+.embed .ghost{background:var(--card);color:var(--head);border-color:var(--border)}
+@media (max-width:640px){.bar>button{flex:1 1 100%}#btn-csv{margin-left:0}}
