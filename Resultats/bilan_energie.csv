@@ -1,0 +1,11 @@
+Opération,Terme,Puissance (kW)
+B1 Mélange-dissolution,Mélange supposé adiabatique,0.0
+B2 Chauffage,"Sensible, 25 à 90 °C",159.6
+B3 Clarification,Aucun échange,0.0
+B4 Cristalliseur,"Sensible, 90 °C à Tb",-10.0
+B4 Cristalliseur,Décomposition du bicarbonate,25.4
+B4 Cristalliseur,Évaporation de l'eau,677.0
+B4 Cristalliseur,Cristallisation,4.9
+B4 Cristalliseur,Total B4,697.3
+B5 Filtration,Aucun échange,0.0
+Procédé,Chaleur totale à fournir (B2 + B4),856.9

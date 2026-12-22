@@ -1,0 +1,63 @@
+{
+  "appTitle": "TRONA VALOR",
+  "appSubtitle": "",
+  "nav": {
+    "home": "Home",
+    "theory": "Theory",
+    "process": "Process",
+    "simulation": "Simulation",
+    "sensitivity": "Sensitivity",
+    "comparison": "Aspen / Model",
+    "results": "Results & Exports",
+    "docs": "Assumptions & Docs",
+    "atelier": "3D Workshop (Python)"
+  },
+  "header": {
+    "reduceMotion": "Reduce motion",
+    "guidedTour": "Guided tour",
+    "themeLight": "Light mode",
+    "themeDark": "Dark mode"
+  },
+  "home": {
+    "badge": "Evaporation & Crystallization",
+    "heroTitle": "TRONA VALORIZATION INTO SODIUM CARBONATE",
+    "heroDesc": "Thermodynamic modeling, interactive 3D animations, sensitivity analysis, and Aspen Plus ELECNRTL validation for controlled Na₂CO₃·H₂O monohydrate crystallization.",
+    "ctaSim": "Launch simulation",
+    "ctaTheory": "Explore theory",
+    "ctaProcess": "View 3D process",
+    "mineralTitle": "TRONA: A NATURAL MINERAL",
+    "mineralDesc": "Evaporite mineral deposited in arid alkaline salt lakes. Through calcination, dissolution, and controlled evaporative crystallization, it yields dense soda ash (≈ 98% purity) vital for glass, detergents, and chemical manufacturing.",
+    "compBanner": "TYPICAL ORE COMPOSITION (WT%)",
+    "kpiYield": "Overall yield",
+    "kpiPurity": "Product purity",
+    "kpiTemp": "Monohydrate window",
+    "kpiEnergy": "Specific energy",
+    "appsTitle": "SODIUM CARBONATE APPLICATIONS",
+    "exploreTitle": "MODULE BY MODULE",
+    "depositCaption": "Arid alkaline salt-lake evaporite basin — natural trona crust formations",
+    "crystalsCaption": "Na₂CO₃·H₂O monohydrate crystals prior to dehydration into dense soda ash"
+  },
+  "common": {
+    "export": "Export",
+    "exportCsv": "Export CSV (Excel)",
+    "exportPdf": "Export PDF (A4)",
+    "exportAllZip": "Export all (ZIP)",
+    "preview": "Preview",
+    "copyLatex": "Copy LaTeX",
+    "copied": "Copied!",
+    "calcExample": "Compute example",
+    "reset": "Reset",
+    "run": "Run",
+    "pause": "Pause",
+    "step": "Next step",
+    "close": "Close",
+    "save": "Save",
+    "load": "Load",
+    "delete": "Delete",
+    "loading": "Computing…",
+    "noData": "—",
+    "statusOk": "Within spec",
+    "statusWarn": "Warning",
+    "statusErr": "Alert"
+  }
+}

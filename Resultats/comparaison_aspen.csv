@@ -1,0 +1,10 @@
+Paramètre,Unité,Référence Aspen V14,Modèle Python,Écart (%)
+Température du cristalliseur,°C,84.995,85.66,0.79
+Pression du cristalliseur,bar,0.5,0.5,0.00
+Cristaux de monohydrate,kg/h,409.07,436.8,6.77
+Cristaux de monohydrate,kmol/h,3.2989,3.522,6.77
+Insolubles éliminés,kg/h,80.0,80,0.00
+Vapeur évaporée totale,kg/h,1143.3,1141,0.19
+Dont eau évaporée,kg/h,1062.8,1061,0.20
+Dont CO2 dégagé,kg/h,80.5,80.49,0.02
+Eaux-mères (déduit du bilan),kg/h,967.6,942.1,2.63

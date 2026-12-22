@@ -1,0 +1,271 @@
+{
+  "metadata": {
+    "simulator": "Aspen Plus ELECNRTL",
+    "project": "Simulation_TRONA_FINAL",
+    "propertyMethod": "ELECNRTL",
+    "notes": "Valeurs connues issues des spécifications du projet (§2.3). Tous les champs non fournis dans les fichiers binaires restent strictement null — aucune valeur inventée.",
+    "solidsDefined": [
+      "SALT1: Na2CO3",
+      "SALT2: Na2CO3.H2O",
+      "SALT3: NaHCO3",
+      "NaCl(s)",
+      "Na2SO4(s)",
+      "SiO2 (CIPSD 16 classes, 19.8–800 µm)"
+    ],
+    "knownWarnings": [
+      {
+        "code": "UCR02.32",
+        "block": "B4",
+        "salt": "SALT2 (Na2CO3.H2O)",
+        "T_C": 65,
+        "dutyNote": "0.75 (sans unité confirmée)",
+        "message": "Crystal product flow rate is zero — explore saturation/solubility boundary and heat duty threshold."
+      }
+    ],
+    "previousRuns": [
+      {
+        "label": "Run antérieur B4",
+        "T_K": 359.18,
+        "T_C": 86.03,
+        "crystalFlow_raw": 0.0698,
+        "vaporFlow_raw": 0.3126,
+        "magmaDensity_kg_m3": 269,
+        "unitNote": "Débits probablement en kg/s (non confirmé dans l'export binaire)"
+      }
+    ]
+  },
+  "streams": {
+    "11": {
+      "label": "Minerai trona (alimentation)",
+      "T_C": 25.0,
+      "P_bar": 1.0,
+      "totalMass_kg_h": 1000.0,
+      "vaporFrac": 0.0,
+      "solidFrac": 0.08,
+      "density_kg_m3": null,
+      "enthalpy_kJ_kg": null,
+      "components_kg_h": {
+        "H2O": 148.5,
+        "Na2CO3": 422.0,
+        "NaHCO3": 334.5,
+        "NaCl": 10.0,
+        "Na2SO4": 5.0,
+        "SiO2": 80.0
+      }
+    },
+    "12": {
+      "label": "Eau de dissolution",
+      "T_C": 25.0,
+      "P_bar": 1.0,
+      "totalMass_kg_h": 1600.0,
+      "vaporFrac": 0.0,
+      "solidFrac": 0.0,
+      "density_kg_m3": null,
+      "enthalpy_kJ_kg": null,
+      "components_kg_h": {
+        "H2O": 1600.0,
+        "Na2CO3": 0.0,
+        "NaHCO3": 0.0,
+        "NaCl": 0.0,
+        "Na2SO4": 0.0,
+        "SiO2": 0.0
+      }
+    },
+    "1": {
+      "label": "Sortie mélangeur B1",
+      "T_C": 31.55,
+      "P_bar": 1.0,
+      "totalMass_kg_h": null,
+      "vaporFrac": null,
+      "solidFrac": null,
+      "density_kg_m3": null,
+      "enthalpy_kJ_kg": null,
+      "components_kg_h": {
+        "H2O": null,
+        "Na2CO3": null,
+        "NaHCO3": null,
+        "NaCl": null,
+        "Na2SO4": null,
+        "SiO2": null
+      }
+    },
+    "2": {
+      "label": "Sortie réchauffeur B2",
+      "T_C": 90.0,
+      "P_bar": 1.0,
+      "totalMass_kg_h": null,
+      "vaporFrac": null,
+      "solidFrac": null,
+      "density_kg_m3": null,
+      "enthalpy_kJ_kg": null,
+      "components_kg_h": {
+        "H2O": null,
+        "Na2CO3": null,
+        "NaHCO3": null,
+        "NaCl": null,
+        "Na2SO4": null,
+        "SiO2": null
+      }
+    },
+    "3": {
+      "label": "Liqueur clarifiée (sortie B3 → B4)",
+      "T_C": null,
+      "P_bar": null,
+      "totalMass_kg_h": null,
+      "vaporFrac": null,
+      "solidFrac": 0.0,
+      "density_kg_m3": null,
+      "enthalpy_kJ_kg": null,
+      "components_kg_h": {
+        "H2O": null,
+        "Na2CO3": null,
+        "NaHCO3": null,
+        "NaCl": null,
+        "Na2SO4": null,
+        "SiO2": 0.0
+      }
+    },
+    "4": {
+      "label": "Solides insolubles SiO2 (rejet B3)",
+      "T_C": null,
+      "P_bar": null,
+      "totalMass_kg_h": 80.0,
+      "vaporFrac": null,
+      "solidFrac": 1.0,
+      "density_kg_m3": null,
+      "enthalpy_kJ_kg": null,
+      "components_kg_h": {
+        "H2O": null,
+        "Na2CO3": null,
+        "NaHCO3": null,
+        "NaCl": null,
+        "Na2SO4": null,
+        "SiO2": 80.0
+      }
+    },
+    "7": {
+      "label": "Vapeur cristalliseur B4",
+      "T_C": 84.995,
+      "P_bar": 0.5,
+      "totalMass_kg_h": 1143.3,
+      "vaporFrac": 1.0,
+      "solidFrac": 0.0,
+      "density_kg_m3": null,
+      "enthalpy_kJ_kg": null,
+      "components_kg_h": {
+        "H2O": null,
+        "Na2CO3": null,
+        "NaHCO3": null,
+        "NaCl": null,
+        "Na2SO4": null,
+        "SiO2": null
+      }
+    },
+    "8": {
+      "label": "Suspension cristaux (B4 → B5)",
+      "T_C": 84.995,
+      "P_bar": 0.5,
+      "totalMass_kg_h": null,
+      "vaporFrac": 0.0,
+      "solidFrac": null,
+      "density_kg_m3": 455.0,
+      "density_note": "Densité de magma reportée : 455 kg/m³",
+      "crystalMass_kg_h": 409.07,
+      "enthalpy_kJ_kg": null,
+      "components_kg_h": {
+        "H2O": null,
+        "Na2CO3": null,
+        "NaHCO3": null,
+        "NaCl": null,
+        "Na2SO4": null,
+        "SiO2": null
+      }
+    },
+    "9": {
+      "label": "Gâteau de monohydrate (sortie B5)",
+      "T_C": null,
+      "P_bar": 0.5,
+      "totalMass_kg_h": 409.07,
+      "vaporFrac": null,
+      "solidFrac": null,
+      "density_kg_m3": null,
+      "enthalpy_kJ_kg": null,
+      "components_kg_h": {
+        "H2O": null,
+        "Na2CO3": null,
+        "NaHCO3": null,
+        "NaCl": null,
+        "Na2SO4": null,
+        "SiO2": null
+      }
+    },
+    "10": {
+      "label": "Eaux-mères (sortie B5)",
+      "T_C": null,
+      "P_bar": 0.5,
+      "totalMass_kg_h": 967.6,
+      "vaporFrac": null,
+      "solidFrac": null,
+      "density_kg_m3": null,
+      "enthalpy_kJ_kg": null,
+      "components_kg_h": {
+        "H2O": null,
+        "Na2CO3": null,
+        "NaHCO3": null,
+        "NaCl": null,
+        "Na2SO4": null,
+        "SiO2": null
+      }
+    }
+  },
+  "blocks": {
+    "B1": {
+      "type": "MIXER",
+      "label": "Mélangeur B1",
+      "T_out_C": 31.55,
+      "P_bar": 1.0,
+      "duty_kW": 0.0,
+      "solidSplit": null,
+      "fluidSplit": null
+    },
+    "B2": {
+      "type": "HEATER",
+      "label": "Réchauffeur B2",
+      "T_out_C": 90.0,
+      "P_bar": 1.0,
+      "duty_kW": 150.2,
+      "solidSplit": null,
+      "fluidSplit": null
+    },
+    "B3": {
+      "type": "SEP",
+      "label": "Séparateur SiO2 B3",
+      "T_out_C": null,
+      "P_bar": 1.0,
+      "duty_kW": null,
+      "solidSplit": 1.0,
+      "fluidSplit": 0.0
+    },
+    "B4": {
+      "type": "CRYSTALLIZER",
+      "label": "Cristalliseur B4 (SALT2 monohydrate)",
+      "T_out_C": 84.995,
+      "P_bar": 0.5,
+      "duty_kW": 698.0,
+      "crystal_kg_h": 409.07,
+      "vapor_kg_h": 1143.3,
+      "magmaDensity_kg_m3": 455.0,
+      "solidSplit": null,
+      "fluidSplit": null
+    },
+    "B5": {
+      "type": "FILTER",
+      "label": "Filtre B5 (SOLIDS-SEP)",
+      "T_out_C": null,
+      "P_bar": 0.5,
+      "duty_kW": null,
+      "solidSplit": 0.98,
+      "fluidSplit": 0.95
+    }
+  }
+}

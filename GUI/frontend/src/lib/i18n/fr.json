@@ -1,0 +1,63 @@
+{
+  "appTitle": "TRONA VALOR",
+  "appSubtitle": "",
+  "nav": {
+    "home": "Accueil",
+    "theory": "Théorie",
+    "process": "Procédé",
+    "simulation": "Simulation",
+    "sensitivity": "Sensibilité",
+    "comparison": "Aspen / Modèle",
+    "results": "Résultats & Exports",
+    "docs": "Hypothèses & Docs",
+    "atelier": "Atelier 3D (Python)"
+  },
+  "header": {
+    "reduceMotion": "Réduire les animations",
+    "guidedTour": "Visite guidée",
+    "themeLight": "Mode clair",
+    "themeDark": "Mode sombre"
+  },
+  "home": {
+    "badge": "Évaporation & Cristallisation",
+    "heroTitle": "VALORISATION DU TRONA EN CARBONATE DE SODIUM",
+    "heroDesc": "Modélisation thermodynamique, animations 3D interactives, étude de sensibilité et validation Aspen Plus ELECNRTL pour la cristallisation contrôlée du monohydrate Na₂CO₃·H₂O.",
+    "ctaSim": "Lancer la simulation",
+    "ctaTheory": "Explorer la théorie",
+    "ctaProcess": "Voir le procédé 3D",
+    "mineralTitle": "LE TRONA : UN MINÉRAL NATUREL",
+    "mineralDesc": "Minéral évaporitique formé dans les lacs salins alcalins arides. Par calcination, dissolution et évaporation-cristallisation contrôlée, il fournit un carbonate de sodium dense (pureté ≈ 98 %) indispensable à l'industrie du verre, des détergents et de la chimie.",
+    "compBanner": "COMPOSITION TYPIQUE DU MINERAI (% MASSIQUE)",
+    "kpiYield": "Rendement global",
+    "kpiPurity": "Pureté produit",
+    "kpiTemp": "Domaine monohydrate",
+    "kpiEnergy": "Énergie spécifique",
+    "appsTitle": "APPLICATIONS DU CARBONATE DE SODIUM",
+    "exploreTitle": "MODULE PAR MODULE",
+    "depositCaption": "Bassin évaporitique salin alcalin — formation naturelle des croûtes de trona",
+    "crystalsCaption": "Cristaux de monohydrate Na₂CO₃·H₂O avant déshydratation vers le soda ash dense"
+  },
+  "common": {
+    "export": "Exporter",
+    "exportCsv": "Exporter CSV (Excel)",
+    "exportPdf": "Exporter PDF (A4)",
+    "exportAllZip": "Tout exporter (ZIP)",
+    "preview": "Aperçu",
+    "copyLatex": "Copier LaTeX",
+    "copied": "Copié !",
+    "calcExample": "Calculer l'exemple",
+    "reset": "Réinitialiser",
+    "run": "Lancer",
+    "pause": "Pause",
+    "step": "Étape suivante",
+    "close": "Fermer",
+    "save": "Sauvegarder",
+    "load": "Charger",
+    "delete": "Supprimer",
+    "loading": "Calcul en cours…",
+    "noData": "—",
+    "statusOk": "Conforme",
+    "statusWarn": "Attention",
+    "statusErr": "Alerte"
+  }
+}

@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #FFFAF3;
+  --surface: #FBEBD6;
+  --surface-2: #F5DDBF;
+  --surface-card: #FFF6E9;
+  --border-warm: #E8CFAE;
+  --brown-900: #4A2410;
+  --brown-700: #7A3B10;
+  --brown-600: #8E4A1B;
+  --accent: #C8742B;
+  --amber: #D9923F;
+  --text: #3B2616;
+  --muted: #7C6552;
+  --ok: #3F8F5B;
+  --warn: #D99A2B;
+  --err: #B8442F;
+  --sky: #7FB4DE;
+  --dot-color: rgba(122, 59, 16, 0.08);
+  --shadow-soft: 0 12px 32px -12px rgba(74, 36, 16, 0.14), 0 2px 6px rgba(74, 36, 16, 0.06);
+  --shadow-card: 0 8px 24px -10px rgba(74, 36, 16, 0.12);
+}
+
+.dark {
+  --bg: #1B120C;
+  --surface: #2A1B11;
+  --surface-2: #36231A;
+  --surface-card: #241710;
+  --border-warm: #4D3424;
+  --brown-900: #F6E6D2;
+  --brown-700: #E8C299;
+  --brown-600: #C9834A;
+  --accent: #E0A15A;
+  --amber: #E8B46D;
+  --text: #F6E6D2;
+  --muted: #BFA58C;
+  --ok: #5EC281;
+  --warn: #F0B64D;
+  --err: #E06B55;
+  --sky: #8AC0EA;
+  --dot-color: rgba(224, 161, 90, 0.09);
+  --shadow-soft: 0 14px 36px -14px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  transition: background-color 300ms ease, color 300ms ease;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(var(--dot-color) 1.35px, transparent 1.35px);
+  background-size: 20px 20px;
+}
+
+.panel-warm {
+  background: var(--surface);
+  border: 1px solid var(--border-warm);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  transition: background-color 300ms ease, border-color 300ms ease, transform 200ms ease;
+}
+
+.panel-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-warm);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 200ms ease;
+}
+
+.formula-pill {
+  background: var(--surface-2);
+  border: 1.5px solid var(--brown-600);
+  border-radius: 9999px;
+  color: var(--brown-900);
+  padding: 0.35rem 1rem;
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.formula-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(200, 116, 43, 0.35);
+}
+
+.icon-badge {
+  background: #7A3B10;
+  color: #FFFAF3;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px -4px rgba(74, 36, 16, 0.4);
+}
+.dark .icon-badge {
+  background: #C9834A;
+  color: #1B120C;
+}
+
+.btn-trona {
+  background: linear-gradient(135deg, #7A3B10 0%, #5D2C0C 100%);
+  color: #FFFAF3;
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+  box-shadow: 0 6px 18px -6px rgba(74, 36, 16, 0.45);
+}
+.btn-trona:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.dark .btn-trona {
+  background: linear-gradient(135deg, #E0A15A 0%, #C8742B 100%);
+  color: #1B120C;
+}
+
+/* Styled Range Slider */
+input[type="range"].trona-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-warm);
+  outline: none;
+}
+input[type="range"].trona-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2.5px solid var(--bg);
+  box-shadow: 0 2px 6px rgba(74, 36, 16, 0.35);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+input[type="range"].trona-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+input[type="range"].trona-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2.5px solid var(--bg);
+  cursor: pointer;
+}
+
+/* Float & crystallization animations */
+@keyframes trona-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(0.8deg); }
+}
+.animate-trona-float {
+  animation: trona-float 7s ease-in-out infinite;
+}
+
+@keyframes shard-sweep {
+  0% { transform: translate(-120%, -20%) rotate(-18deg) scale(0.7); opacity: 0; }
+  35% { opacity: 0.92; }
+  65% { opacity: 0.92; }
+  100% { transform: translate(120%, 20%) rotate(12deg) scale(1.1); opacity: 0; }
+}
+.animate-shard-sweep {
+  animation: shard-sweep 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fade-crystallize {
+  0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-crystallize-in {
+  animation: fade-crystallize 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Zebra table */
+.trona-table tbody tr:nth-child(even) {
+  background: rgba(245, 221, 191, 0.38);
+}
+.dark .trona-table tbody tr:nth-child(even) {
+  background: rgba(54, 35, 26, 0.55);
+}
+
+/* KaTeX responsive overflow */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+  margin: 0.35rem 0 !important;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-trona-float,
+  .animate-shard-sweep,
+  .animate-crystallize-in {
+    animation: none !important;
+  }
+}
+
+.reduce-motion .animate-trona-float,
+.reduce-motion .animate-shard-sweep,
+.reduce-motion .animate-crystallize-in {
+  animation: none !important;
+}
+
+/* Scrollbar warmth */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-warm);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

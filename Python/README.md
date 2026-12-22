@@ -1,7 +1,8 @@
-# Modèles scientifiques Python
+# Modèle Python
 
-Déposer les sources, les données d'entrée et un fichier `requirements.txt` avec les versions des dépendances. Indiquer la version Python retenue et la commande de lancement réelle.
+Python 3.12, NumPy, Matplotlib, pytest.
 
-Séparer les bilans, les propriétés thermodynamiques, les équilibres solide-liquide, le solveur et les scénarios. Ajouter les contrôles utiles : fermeture des bilans, cohérence des unités, valeurs limites et comparaison à des données de référence.
-
-Aucun modèle scientifique n'est implémenté dans cette structure initiale.
+    python -m pip install -r requirements.txt
+    python exemple_simulation.py
+    python -m pytest tests
+    python generer_resultats.py

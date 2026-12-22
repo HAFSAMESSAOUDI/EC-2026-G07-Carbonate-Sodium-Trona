@@ -1,0 +1,3 @@
+Cas,W12 (kg/h),Q (kW),P (bar),Tb (°C),Monohydrate (kg/h),Énergie (kWh/kg),phi,Saturation
+Base,1600,697,0.50,85.7,436.8,1.962,0.317,0.868
+Optimum,1452,638,0.50,85.7,464.2,1.698,0.350,0.950
