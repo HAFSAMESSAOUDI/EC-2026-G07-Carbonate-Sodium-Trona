@@ -1,12 +1,14 @@
-project = 'G07 — Valorisation du trona en carbonate de sodium : concentration par évaporation et cristallisation contrôlée du monohydrate.'
-author = 'KOUDARI Fatima Ezzahra ; EL-OUARDI Achouaq'
-copyright = '2026, ' + author
-language = 'fr'
-extensions = ['sphinx.ext.mathjax', 'sphinx.ext.githubpages']
-html_theme = 'alabaster'
-html_title = project
-html_static_path = ['_static']
-html_css_files = ['custom.css']
-html_theme_options = {'fixed_sidebar': True, 'page_width': '1160px', 'sidebar_width': '260px'}
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
-nitpicky = True
+# -*- coding: utf-8 -*-
+"""Configuration Sphinx de la documentation du projet."""
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "Python"))
+
+project = "Valorisation du trona en carbonate de sodium"
+author = ''
+copyright = "2026"
+language = "fr"
+extensions = ["sphinx.ext.autodoc", "sphinx.ext.napoleon", "sphinx.ext.mathjax", "sphinx.ext.viewcode"]
+exclude_patterns = ["_build"]
+html_theme = "furo"
+nitpick_ignore = [("py:class", "dict")]
+autodoc_member_order = "bysource"
