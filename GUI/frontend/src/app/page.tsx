@@ -170,7 +170,7 @@ export default function HomePage() {
               {t.home.compBanner}
             </span>
             <span className="text-[11px] text-[var(--muted)]">
-              Process-Selection-trona-Ore.pdf (normalisé à 100 % au bilan)
+              Cas simulé sous Aspen Plus, adapté du document Process III
             </span>
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
