@@ -2,7 +2,7 @@
 ===================================
 
 **Valorisation du trona en carbonate de sodium : concentration par évaporation et
-cristallisation contrôlée du monohydrate (Na\ :sub:`2`\ CO\ :sub:`3`\ ·H\ :sub:`2`\ O).**
+cristallisation contrôlée du monohydrate (Na₂CO₃·H₂O).**
 
 .. toctree::
    :maxdepth: 2
