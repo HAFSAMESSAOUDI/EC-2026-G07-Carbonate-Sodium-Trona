@@ -1,5 +1,5 @@
-# Résultats et comparaison
+# Résultats
 
-Conserver les résultats numériques en CSV avec unités, les graphiques et les scripts qui les reproduisent. Définir une base identique pour DWSIM et Python : alimentation, pression, température, composition, hypothèses et critères de convergence.
+Fichiers générés par `Python/generer_resultats.py` : `cas_de_base.csv`, `comparaison_aspen.csv`, `figures/comparaison.png`. Les colonnes de référence viennent de la simulation Aspen Plus V14 (flux des eaux-mères déduit du bilan de masse).
 
-Le fichier `comparaison.csv` est un en-tête à remplir, sans données fictives. L'écart relatif est à définir explicitement ; lorsque la référence vaut zéro, utiliser un écart absolu ou un autre indicateur adapté.
+`Python/optimisation.py` génère `optimisation_*.csv`, `bilan_energie.csv`, `recuperation_chaleur.csv` et `figures/optim_*.png`.
